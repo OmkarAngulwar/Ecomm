@@ -1,0 +1,64 @@
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <link rel="stylesheet" href="static/asset/CSS/bootstrap.min.css" />
+  </head>
+  <body>
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-md-4 shadow mt-4 mx-auto p-4">
+          <h2>Login</h2>
+          {% if errmsg %}
+            <div class="alert alert-danger" role="alert">
+              {{ errmsg }}
+            </div>
+          {% endif %}
+          {% if successmsg %}
+            <div class="alert alert-success" role="alert">
+              {{ successmsg }}
+            </div>
+          {% endif %}
+          <form method="POST" action="/login">
+            {% csrf_token %}
+            <div>
+              <label for="input1" class="form-label" placeholder=""
+                >Username</label
+              >
+              <input
+                type="email"
+                name="uname"
+                class="form-control"
+                id="exampleFormControlInput1"
+                placeholder="name@example.com"
+              />
+            </div>
+            <!--username-->
+            <div class="mb-3">
+              <label for="input2" class="form-label">Password:</label>
+              <input
+                type="password"
+                name="upass"
+                class="form-control"
+                id="input2"
+                placeholder="Enter Password"
+              />
+            </div>
+            <!-- password -->
+            <div class="md-3">
+              <input type="submit" class="btn btn-warning" value="Login" />
+              Not User ?? <a href="/register">Register</a>
+              <br />
+              <a href="/">Home</a>
+            </div>
+          </form>
+        </div>
+      </div>
+      <!-- row div end  -->
+    </div>
+    <!-- Container div end  -->
+    <script src="static/asset/JS/bootstrap.min.js"></script>
+  </body>
+</html>

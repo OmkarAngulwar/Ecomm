@@ -1,0 +1,32 @@
+{% extends 'base.html' %} {% load static %} {% block 'main' %}
+<!-- main content start-->
+<div class="row mt-4">
+  {% for x in products %}
+  <div class="col-md-6">
+    <img src="{{x.pimage.url}}" alt="" width="100%" height="" />
+  </div>
+  <div class="col-md-6 mt-5">
+    <p><strong>Product Name:</strong>{{x.name}}</p>
+    <p><strong>Product Price:</strong>RS. {{x.price}}</p>
+    {% if x.cat == 1 %}
+    <p><strong>Product Category:</strong>Mobile</p>
+    {% elif x.cat == 2 %}
+    <p><strong>Product Category:</strong>Shoes</p>
+    {% else x.cat == 3 %}
+    <p><strong>Product Category:</strong>Clothes</p>
+    {% endif %}
+    <!-- <p><strong>Product Category:</strong>{{x.cat}}</p> -->
+    <p><strong>Product Description:</strong>{{x.pdetails}}</p>
+    <a href="/addtocart/{{x.id}}" class="btn btn-primary">Add to Cart</a>
+    <a href="/viewcart" class="btn btn-primary">View Cart</a>
+    <a href="/" class="btn btn-primary">Shop More</a>
+    {% if success %}
+    <div class="alert alert-success">{{success}}</div>
+    {% endif %} {% if msg %}
+    <div class="alert alert-danger">{{msg}}</div>
+    {% endif %}
+  </div>
+  {% endfor %}
+</div>
+<!-- main content end-->
+{% endblock 'main' %}
